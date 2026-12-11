@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#b86e30">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FORJA">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>FORJA · Gestión Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --copper: #b86e30;
+      --copper-dark: #965520;
+      --copper-soft: #f7ebe0;
+      --ink: #121820;
+      --ink-soft: #4a5568;
+      --muted: #718096;
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-alt: #faf8f5;
+      --border: #e8e4dc;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --red: #991b1b;
+      --red-bg: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(18, 24, 32, 0.04);
+      --shadow-md: 0 8px 24px rgba(18, 24, 32, 0.07);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --hero-bg: rgba(255, 255, 255, 0.68);
+      --hero-border: rgba(255, 255, 255, 0.85);
+    }
+
+    body.dark {
+      --copper: #d9823b;
+      --copper-dark: #b86827;
+      --copper-soft: rgba(217, 130, 59, 0.16);
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --bg: #0f1318;
+      --surface: #171d24;
+      --surface-alt: #1e2630;
+      --border: #28323e;
+      --green: #4ade80;
+      --green-bg: rgba(74, 222, 128, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(23, 29, 36, 0.92);
+      --hero-bg: rgba(23, 29, 36, 0.78);
+      --hero-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      padding-bottom: 96px;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.home-screen {
+      background:
+        radial-gradient(circle at 92% 2%, rgba(217, 130, 59, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 8% 15%, rgba(217, 130, 59, 0.14) 0%, transparent 50%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    header {
+      max-width: 780px;
+      margin: auto;
+      padding: 22px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      gap: 4px;
+    }
+    body.home-screen header { display: none; }
+    header svg { width: 52px; height: 44px; }
+    header h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: 6px; color: var(--ink); }
+    header small { color: var(--muted); font-size: 12px; font-weight: 500; }
+
+    main {
+      max-width: 780px;
+      margin: auto;
+      padding: 16px 18px 32px;
+    }
+    body.home-screen main { padding-top: 22px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    small, .muted { color: var(--muted); }
+
+    .form { display: grid; gap: 14px; }
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    input, select {
+      font: inherit;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--copper);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(217, 130, 59, 0.16);
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; min-height: auto; accent-color: var(--copper); }
+
+    button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+    button:hover { filter: brightness(0.96); }
+    button:active { transform: scale(0.98); }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--copper), var(--copper-dark));
+      border: 0;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(184, 110, 48, 0.28);
+    }
+    button.primary:hover { filter: brightness(1.06); }
+
+    button.danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: transparent;
+    }
+
+    button.social-google {
+      background: #ffffff;
+      color: #1f2937;
+      border: 1.5px solid #d1d5db;
+    }
+    button.social-fb {
+      background: #1877F2;
+      color: #ffffff;
+      border: 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin: 4px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+    .divider:not(:empty)::before { margin-right: 12px; }
+    .divider:not(:empty)::after { margin-left: 12px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .line:last-child { border-bottom: 0; padding-bottom: 4px; }
+
+    /* Dashboard */
+    .dash { display: grid; gap: 20px; }
+    .dash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: capitalize;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .badge-device {
+      background: var(--hero-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-device.ok { background: var(--green-bg); color: var(--green); border-color: transparent; }
+    .badge-device.sync { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      min-height: 42px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dash-title h2 {
+      font-size: clamp(26px, 6vw, 36px);
+      margin: 0;
+      letter-spacing: -0.8px;
+    }
+    .dash-title .sub { font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+
+    .hero-metric {
+      background: var(--hero-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .dash-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .dash-big {
+      font-size: clamp(34px, 8.5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin: 6px 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dash-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dash-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dash-pill.green { background: var(--green-bg); color: var(--green); border-color: transparent; }
+
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .days { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 6px 0; text-transform: capitalize; }
+
+    .quick { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+    .quick button { padding: 12px 10px; font-size: 13px; border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .quick button.primary { background: linear-gradient(135deg, var(--copper), var(--copper-dark)); color: #fff; }
+    .quick svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .stocksplit { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+    .stockring {
+      width: 124px; height: 124px; border-radius: 50%;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .stockring > div {
+      width: 86px; height: 86px; border-radius: 50%; background: var(--surface);
+      display: grid; place-content: center; text-align: center;
+    }
+    .stockring strong { font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .stocklegend { flex: 1; min-width: 140px; display: grid; gap: 8px; font-size: 13px; }
+    .stocklegend > div { display: flex; align-items: center; gap: 8px; }
+    .stocklegend b { margin-left: auto; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .stockfoot {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px;
+    }
+    .stockfoot strong { display: block; font-size: 18px; font-weight: 800; }
+
+    /* Inventario */
+    .filter-pills { display: flex; gap: 8px; margin: 12px 0; overflow-x: auto; padding-bottom: 4px; }
+    .filter-pill {
+      min-height: 34px; padding: 6px 14px; font-size: 12px; border-radius: 999px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .filter-pill.active { background: var(--copper-soft); color: var(--copper); border-color: var(--copper); }
+
+    #plist { display: grid; gap: 12px; margin-top: 12px; }
+    .inventory-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .inventory-top { display: flex; align-items: center; gap: 12px; }
+    .inventory-photo, .inventory-placeholder {
+      width: 56px; height: 56px; flex: 0 0 56px; border-radius: 12px; object-fit: cover;
+    }
+    .inventory-placeholder { display: grid; place-items: center; background: var(--copper-soft); color: var(--copper); }
+    .inventory-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .inventory-info strong { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inventory-count { text-align: right; }
+    .inventory-count strong { font-size: 24px; font-weight: 800; display: block; line-height: 1; }
+    .inventory-bottom {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .inventory-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .inventory-status.ok { background: var(--green-bg); color: var(--green); }
+    .inventory-status.low { background: var(--amber-bg); color: var(--amber); }
+    .inventory-status.out { background: var(--red-bg); color: var(--red); }
+    .inventory-actions { display: flex; gap: 6px; }
+    .inventory-actions button { min-height: 34px; padding: 6px 12px; font-size: 12px; border-radius: 10px; }
+    #photoPreview { width: 100%; max-height: 180px; object-fit: contain; border-radius: 12px; background: var(--surface-alt); margin-top: 6px; }
+
+    /* Fondos */
+    .fundchart {
+      display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center;
+      background: var(--surface-alt); border-radius: var(--radius-md); padding: 16px; margin: 16px 0;
+    }
+    @media (max-width: 480px) { .fundchart { grid-template-columns: 1fr; justify-items: center; } }
+    .donut { width: 146px; height: 146px; border-radius: 50%; display: grid; place-items: center; }
+    .donut div {
+      width: 102px; height: 102px; border-radius: 50%; background: var(--surface-alt);
+      display: grid; place-content: center; text-align: center;
+    }
+    .donut b { font-size: 15px; font-weight: 800; }
+    .legend { display: grid; gap: 8px; width: 100%; }
+    .legend div { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+
+    .fund-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px; margin-bottom: 10px;
+    }
+    .fundrow { display: flex; align-items: center; gap: 12px; }
+    .fundicon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+    .fund-label { flex: 1; min-width: 0; }
+    .fund-label b { display: block; font-size: 15px; }
+    .fund-amount { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .fund-goal { margin-top: 10px; }
+    .goal-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+    .bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Medios de pago & Top Productos */
+    .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .payment-box { background: var(--surface-alt); padding: 14px; border-radius: var(--radius-md); display: grid; gap: 4px; border: 1px solid var(--border); }
+    .payment-box.cash { background: var(--green-bg); border-color: transparent; }
+    .payment-box strong { font-size: 19px; font-weight: 800; }
+    .payment-pill {
+      display: inline-block; background: var(--copper-soft); color: var(--copper);
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 4px;
+    }
+
+    .top-item { margin-bottom: 14px; }
+    .top-item:last-child { margin-bottom: 0; }
+    .top-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 5px; gap: 8px; }
+    .rank-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 6px; background: var(--copper-soft);
+      color: var(--copper); font-size: 11px; font-weight: 800; margin-right: 6px;
+    }
+
+    /* Navegación Inferior */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: center; gap: 4px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    nav button {
+      flex: 1; max-width: 110px; min-height: 52px; padding: 6px 4px;
+      background: transparent; border: 0; border-radius: 14px;
+      flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted);
+    }
+    nav button svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+    nav button.active { background: var(--copper-soft); color: var(--copper); font-weight: 700; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-100px);
+      background: #121820; color: #fff; padding: 12px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: none; white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.error { background: #991b1b; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+  <header>
+    <svg viewBox="0 0 100 85">
+      <path d="M5 17H95L83 32 64 40 60 54 77 66V76H23V66L40 54 36 40 17 32Z" fill="currentColor"/>
+      <path d="M39 29 50 13 61 29" fill="none" stroke="var(--copper)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h1>FORJA</h1>
+      <small>Forja tus ingresos. Construye tu futuro.</small>
+    </div>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithPopup,
+  GoogleAuthProvider,
+  FacebookAuthProvider,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBP3KYlrH3qaoLwzUOwYP0sZS6SwTo4HWc",
+  authDomain: "forja-app-6f246.firebaseapp.com",
+  projectId: "forja-app-6f246",
+  storageBucket: "forja-app-6f246.firebasestorage.app",
+  messagingSenderId: "783867207882",
+  appId: "1:783867207882:web:5639f27d22234000c95433",
+  measurementId: "G-Q3NKJTBTDT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const firestore = getFirestore(app);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+const $ = id => document.getElementById(id);
+const money = n => Math.round(n || 0).toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => crypto.randomUUID?.() || String(Date.now() + Math.random());
+
+let darkMode = localStorage.getItem('forja_theme') === 'dark';
+function applyTheme() {
+  document.body.classList.toggle('dark', darkMode);
+}
+window.toggleTheme = function() {
+  darkMode = !darkMode;
+  localStorage.setItem('forja_theme', darkMode ? 'dark' : 'light');
+  applyTheme();
+  render();
+  notify(darkMode ? 'Modo oscuro activado' : 'Modo claro activado');
+};
+applyTheme();
+
+function notify(msg, isError = false) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = isError ? 'show error' : 'show';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.className = '', 2800);
+}
+
+const fresh = () => ({
+  products: [],
+  sales: [],
+  expenses: [],
+  funds: [
+    { id: 'a', name: 'Ahorro', pct: 40, goal: 1000000 },
+    { id: 'r', name: 'Reinversión', pct: 30, goal: 0 },
+    { id: 'p', name: 'Personal', pct: 20, goal: 0 },
+    { id: 'i', name: 'Marketing', pct: 10, goal: 0 }
+  ],
+  profile: null
+});
+
+let user = null;
+let authReady = false;
+let authMode = 'login'; // 'login' | 'register'
+let cloudStatus = 'Nube OK'; // 'Nube OK' | 'Guardando...' | 'Offline'
+let db = fresh();
+let tab = 'Inicio';
+let stockFilter = 'all';
+
+function cacheKey(uidStr) {
+  return 'forja_cloud_cache:' + uidStr;
+}
+
+async function loadUserData(u) {
+  // Cargar caché local inmediato para velocidad
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey(u.uid)));
+    if (cached) db = { ...fresh(), ...cached };
+  } catch (e) {}
+
+  try {
+    cloudStatus = 'Sincronizando...';
+    render();
+    const ref = doc(firestore, 'users', u.uid, 'app', 'data');
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      db = { ...fresh(), ...snap.data() };
+      localStorage.setItem(cacheKey(u.uid), JSON.stringify(db));
+    } else {
+      // Primera vez en la nube: crear documento inicial con nombre de Google/Facebook si existe
+      db = fresh();
+      if (u.displayName) {
+        db.profile = { name: u.displayName, business: '', area: '' };
+      }
+      await setDoc(ref, db);
+      localStorage.setItem(cacheKey(u.uid), JSON.stringify(db));
+    }
+    cloudStatus = 'Nube OK';
+  } catch (err) {
+    console.warn('Error cargando Firestore:', err);
+    cloudStatus = 'Offline';
+  }
+  render();
+}
+
+onAuthStateChanged(auth, async (u) => {
+  user = u;
+  authReady = true;
+  if (u) {
+    await loadUserData(u);
+  } else {
+    db = fresh();
+    tab = 'Inicio';
+    render();
+  }
+});
+
+async function save(msg = '') {
+  if (!user) return notify('Inicia sesión primero', true);
+  try {
+    localStorage.setItem(cacheKey(user.uid), JSON.stringify(db));
+  } catch (e) {}
+
+  if (msg) notify(msg);
+  cloudStatus = 'Guardando...';
+  render();
+
+  try {
+    const ref = doc(firestore, 'users', user.uid, 'app', 'data');
+    await setDoc(ref, db);
+    cloudStatus = 'Nube OK';
+  } catch (err) {
+    console.error('Error guardando en Firestore:', err);
+    cloudStatus = 'Offline';
+    notify('Guardado local (sin conexión a la nube)', true);
+  }
+  render();
+}
+
+// Funciones de Autenticación
+window.loginGoogle = async function() {
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+    notify('Sesión iniciada con Google');
+  } catch (err) {
+    notify(authErrorMsg(err), true);
+  }
+};
+
+window.loginFacebook = async function() {
+  try {
+    const provider = new FacebookAuthProvider();
+    await signInWithPopup(auth, provider);
+    notify('Sesión iniciada con Facebook');
+  } catch (err) {
+    notify(authErrorMsg(err), true);
+  }
+};
+
+window.handleEmailAuth = async function(e) {
+  e.preventDefault();
+  const email = $('authEmail').value.trim();
+  const pass = $('authPass').value;
+  try {
+    if (authMode === 'register') {
+      const name = $('authName').value.trim();
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      if (name) await updateProfile(cred.user, { displayName: name });
+      notify('¡Cuenta creada con éxito!');
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+      notify('¡Bienvenido de vuelta!');
+    }
+  } catch (err) {
+    notify(authErrorMsg(err), true);
+  }
+};
+
+window.resetPassword = async function() {
+  const email = $('authEmail')?.value.trim() || prompt('Ingresa tu correo registrado para restablecer la contraseña:');
+  if (!email) return;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    notify('Te enviamos un correo para cambiar tu clave');
+  } catch (err) {
+    notify(authErrorMsg(err), true);
+  }
+};
+
+window.setAuthMode = function(mode) {
+  authMode = mode;
+  render();
+};
+
+window.logout = async function() {
+  if (confirm('¿Cerrar sesión en este dispositivo? Tus datos quedarán seguros en la nube.')) {
+    await signOut(auth);
+    notify('Sesión cerrada');
+  }
+};
+
+function authErrorMsg(err) {
+  const code = err?.code || '';
+  if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+    return 'Correo o contraseña incorrectos';
+  }
+  if (code.includes('email-already-in-use')) return 'Ese correo ya está registrado';
+  if (code.includes('weak-password')) return 'La contraseña debe tener al menos 6 caracteres';
+  if (code.includes('popup-closed-by-user')) return 'Ventana de acceso cerrada';
+  if (code.includes('unauthorized-domain')) return 'Dominio no autorizado en Firebase';
+  if (code.includes('operation-not-allowed')) return 'Activa este método en Firebase Authentication';
+  return 'No se pudo iniciar sesión (' + code + ')';
+}
+
+const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
+const earned = f => sum(db.sales, s => s.alloc?.[f.id] || 0);
+const spent = f => sum(db.expenses, e => e.fund === f.id ? e.amount : 0);
+const balance = f => earned(f) - spent(f);
+const active = () => db.funds.filter(f => !f.archived);
+const totalPct = () => sum(active(), f => f.pct);
+const gross = () => sum(db.sales, s => s.profit);
+const revenue = () => sum(db.sales, s => s.price * s.qty);
+const costs = () => sum(db.sales, s => s.cost * s.qty);
+
+function navIcon(t) {
+  const icons = {
+    Inicio: '<path d="M3 10 12 3l9 7v10H15v-7H9v7H3z"/>',
+    Inventario: '<path d="m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v9"/>',
+    Ventas: '<path d="M3 4h2l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+    Fondos: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/>',
+    Gastos: '<path d="M5 19 19 5 M10 5h9v9"/>',
+    Reportes: '<path d="M4 20h16 M7 16v-5 M12 16V4 M17 16V8"/>'
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[t] || ''}</svg>`;
+}
+
+function miniIcon(k) {
+  const paths = {
+    pig: '<path d="M5 10c0-4 4-6 8-5l3-2 1 4 3 2v5l-3 1-1 4h-3l-1-3H8l-1 3H4v-5L2 12v-2h3z"/><path d="M14 9h.01M8 7h4"/>',
+    layers: '<path d="m3 8 9-5 9 5-9 5-9-5zm0 5 9 5 9-5M3 18l9 5 9-5"/>',
+    user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+    megaphone: '<path d="M3 9h5l12-5v16l-12-5H3zM8 15l2 6h3"/>',
+    cash: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>',
+    bank: '<path d="m2 8 10-6 10 6H2zm2 12h16M2 22h20M6 9v10m6-10v10m6-10v10"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    sun: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
+  };
+  return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${paths[k] || paths.layers}</svg>`;
+}
+
+window.go = function(t) { tab = t; render(); };
+
+function dashboard() {
+  const units = sum(db.products, p => p.qty);
+  const value = sum(db.products, p => p.qty * p.price);
+  const cost = sum(db.products, p => p.qty * p.cost);
+
+  const cats = new Map();
+  db.products.forEach(p => cats.set(p.cat || 'Sin categoría', (cats.get(p.cat || 'Sin categoría') || 0) + p.qty));
+  const colors = ['#159b85', '#4389d1', '#d65a91', '#8264c7', '#c47b32', '#94a3b8'];
+  let pos = 0;
+  const groups = [...cats].filter(x => x[1] > 0).map(([n, q], i) => {
+    const start = pos;
+    pos += (q / units) * 100;
+    return { n, q, c: colors[i % colors.length], start, end: pos };
+  });
+
+  const dates = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - 6 + i);
+    return d;
+  });
+  const vals = dates.map(d => sum(db.sales.filter(s => s.date === d.toLocaleDateString('es-CL')), s => s.price * s.qty));
+  const max = Math.max(1, ...vals);
+  const pts = vals.map((v, i) => [14 + i * 55, 88 - (v / max) * 70]);
+  let path = 'M' + pts[0].join(',');
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], m = (a[0] + b[0]) / 2;
+    path += ` C${m},${a[1]} ${m},${b[1]} ${b[0]},${b[1]}`;
+  }
+
+  const badgeClass = cloudStatus === 'Nube OK' ? 'ok' : (cloudStatus === 'Offline' ? '' : 'sync');
+
+  return `
+  <div class="dash">
+    <div class="dash-top">
+      <span>${new Date().toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
+      <div class="top-actions">
+        <span class="badge-device ${badgeClass}">${esc(cloudStatus)}</span>
+        <button class="icon-btn" aria-label="Cambiar tema" onclick="toggleTheme()" title="Modo Claro / Oscuro">
+          ${miniIcon(darkMode ? 'sun' : 'moon')}
+        </button>
+        <button class="icon-btn" aria-label="Cuenta y Perfil" onclick="profileForm()" title="Mi Cuenta">
+          ${miniIcon('user')}
+        </button>
+      </div>
+    </div>
+
+    <div class="dash-title">
+      <h2>${esc(db.profile?.business || db.profile?.name || user?.displayName || 'FORJA')}</h2>
+      <div class="sub">${esc(db.profile?.area || user?.email || 'Panel de control')}</div>
+    </div>
+
+    <div class="hero-metric">
+      <div class="dash-label">Ganancia neta acumulada</div>
+      <div class="dash-big">${money(gross())}</div>
+      <div class="dash-pills">
+        <span class="dash-pill">${db.sales.length} ventas</span>
+        <span class="dash-pill green">↗ Margen ${revenue() ? (gross() / revenue() * 100).toFixed(1) : 0}%</span>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <span class="dash-label">Ventas · últimos 7 días</span>
+        <b>Hoy: ${money(vals[6])}</b>
+      </div>
+      <svg viewBox="0 0 360 100" width="100%" role="img">
+        <defs>
+          <linearGradient id="areaGrad" x2="0" y2="1">
+            <stop stop-color="var(--copper)" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="var(--copper)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <path d="${path} L344,94 L14,94 Z" fill="url(#areaGrad)"/>
+        <path d="${path}" fill="none" stroke="var(--copper)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="344" cy="${pts[6][1]}" r="5" fill="var(--copper)" stroke="var(--surface)" stroke-width="2"/>
+      </svg>
+      <div class="days">${dates.map(d => `<span>${d.toLocaleDateString('es-CL', { weekday: 'short' })}</span>`).join('')}</div>
+    </div>
+
+    <div class="quick">
+      <button class="primary" onclick="go('Ventas')">${navIcon('Ventas')} Vender</button>
+      <button onclick="stockAction(false)">${navIcon('Inventario')} Reponer</button>
+      <button onclick="stockAction(true)"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="m8 13 3 3 5-6"/></svg> Contar</button>
+    </div>
+
+    <section>
+      <div class="dash-label">Valor del inventario · precio de venta</div>
+      <div class="dash-big" style="font-size:clamp(28px,7vw,42px)">${money(value)}</div>
+      <div class="stocksplit">
+        <div class="stockring" style="background:${groups.length ? 'conic-gradient(' + groups.map(g => `${g.c} ${g.start}% ${g.end}%`).join(',') + ')' : 'var(--border)'}">
+          <div><strong>${units}</strong><small>Uds.</small></div>
+        </div>
+        <div class="stocklegend">
+          ${groups.map(g => `<div><i class="dot" style="background:${g.c}"></i><span>${esc(g.n)}</span><b>${Math.round(g.q / units * 100)}%</b></div>`).join('') || '<small>Sin stock registrado</small>'}
+        </div>
+      </div>
+      <div class="stockfoot">
+        <div><small>Costo invertido</small><strong>${money(cost)}</strong></div>
+        <div><small>Utilidad potencial</small><strong>${money(value - cost)}</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h2 style="margin:0;font-size:17px">Mis fondos</h2>
+        <button style="min-height:34px;padding:6px 12px;font-size:12px" onclick="go('Fondos')">Gestionar</button>
+      </div>
+      ${active().map(f => `<div class="line"><span>${esc(f.name)}</span><b>${money(balance(f))}</b></div>`).join('')}
+    </section>
+  </div>`;
+}
+
+window.stockAction = function(count) {
+  $('main').innerHTML = `
+  <section>
+    <h2>${count ? 'Conteo físico de inventario' : 'Reponer stock'}</h2>
+    <form class="form" onsubmit="applyStock(event,${count})">
+      <label>Producto
+        <select id="quickProduct" required>
+          <option value="">Seleccionar producto...</option>
+          ${db.products.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (Actual: ${p.qty})</option>`).join('')}
+        </select>
+      </label>
+      <label>${count ? 'Cantidad real contada' : 'Unidades nuevas a sumar'}
+        <input id="quickQty" type="number" min="${count ? 0 : 1}" step="1" required>
+      </label>
+      <button class="primary">Actualizar inventario</button>
+    </form>
+    <button style="width:100%;margin-top:10px" onclick="go('Inicio')">Cancelar</button>
+  </section>`;
+};
+
+window.applyStock = function(e, count) {
+  e.preventDefault();
+  const p = db.products.find(x => x.id === $('quickProduct').value);
+  const q = +$('quickQty').value;
+  if (!p || !Number.isInteger(q) || q < (count ? 0 : 1)) return;
+  p.qty = count ? q : p.qty + q;
+  tab = 'Inicio';
+  save('Inventario actualizado');
+};
+
+function topProductsChart() {
+  if (!db.sales.length) return '<p class="muted" style="margin:0">Registra ventas para ver el ranking de productos estrella.</p>';
+
+  const map = new Map();
+  db.sales.forEach(s => {
+    const key = s.productId || s.name;
+    const prev = map.get(key) || { name: s.name, qty: 0, rev: 0, profit: 0 };
+    prev.qty += s.qty;
+    prev.rev += s.price * s.qty;
+    prev.profit += s.profit;
+    map.set(key, prev);
+  });
+
+  const sorted = [...map.values()].sort((a, b) => b.qty - a.qty).slice(0, 5);
+  const maxQty = Math.max(1, ...sorted.map(x => x.qty));
+  const colors = ['#b86e30', '#159b85', '#4389d1', '#8264c7', '#d65a91'];
+
+  return sorted.map((item, idx) => `
+    <div class="top-item">
+      <div class="top-head">
+        <span><span class="rank-badge">#${idx + 1}</span><b>${esc(item.name)}</b></span>
+        <span><b>${item.qty} uds.</b> · <small style="color:var(--green)">+${money(item.profit)}</small></span>
+      </div>
+      <div class="bar">
+        <i style="width:${(item.qty / maxQty * 100).toFixed(1)}%;background:${colors[idx % colors.length]}"></i>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.exportCSV = function() {
+  if (!db.sales.length && !db.products.length) {
+    return notify('No hay datos suficientes para exportar', true);
+  }
+
+  const sep = ';';
+  const lines = [];
+
+  lines.push('REPORTE DE VENTAS - FORJA');
+  lines.push(['Fecha', 'Producto', 'Cantidad', 'Precio Unitario', 'Costo Unitario', 'Descuento', 'Total Venta', 'Utilidad Neta', 'Medio de Pago'].join(sep));
+
+  db.sales.forEach(s => {
+    lines.push([
+      `"${s.date}"`,
+      `"${String(s.name).replace(/"/g, '""')}"`,
+      s.qty,
+      s.price,
+      s.cost,
+      s.d || 0,
+      s.price * s.qty,
+      s.profit,
+      `"${paymentName(s.payment)}"`
+    ].join(sep));
+  });
+
+  lines.push('');
+  lines.push('INVENTARIO ACTUAL');
+  lines.push(['Producto', 'Categoria', 'Stock Actual', 'Stock Minimo', 'Costo Unitario', 'Precio Venta', 'Valorizacion Venta'].join(sep));
+
+  db.products.forEach(p => {
+    lines.push([
+      `"${String(p.name).replace(/"/g, '""')}"`,
+      `"${String(p.cat || 'General').replace(/"/g, '""')}"`,
+      p.qty,
+      p.min,
+      p.cost,
+      p.price,
+      p.qty * p.price
+    ].join(sep));
+  });
+
+  const csvContent = '\uFEFF' + lines.join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `forja-reporte-excel-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  notify('Reporte Excel (CSV) descargado');
+};
+
+function authScreen() {
+  return `
+  <section style="max-width:440px;margin:10px auto;padding:26px 22px">
+    <h2 style="text-align:center;margin-bottom:4px">${authMode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}</h2>
+    <p class="muted" style="text-align:center;font-size:13px;margin:0 0 20px">
+      Sincroniza tu inventario, ventas y fondos en todos tus dispositivos.
+    </p>
+
+    <div class="form">
+      <button type="button" class="social-google" onclick="loginGoogle()">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continuar con Google
+      </button>
+
+      <button type="button" class="social-fb" onclick="loginFacebook()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Continuar con Facebook
+      </button>
+    </div>
+
+    <div class="divider">o con tu correo</div>
+
+    <form class="form" onsubmit="handleEmailAuth(event)">
+      ${authMode === 'register' ? `<label>Tu nombre<input id="authName" placeholder="Ej. Antonio Salinas" required></label>` : ''}
+      <label>Correo electrónico<input id="authEmail" type="email" placeholder="tu@correo.com" required></label>
+      <label>Contraseña<input id="authPass" type="password" minlength="6" placeholder="Mínimo 6 caracteres" required></label>
+      <button class="primary" type="submit">${authMode === 'login' ? 'Entrar a FORJA' : 'Registrarme'}</button>
+    </form>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px">
+      ${authMode === 'login'
+        ? `<a href="#" onclick="event.preventDefault();setAuthMode('register')" style="color:var(--copper);font-weight:700;text-decoration:none">Crear cuenta nueva</a>
+           <a href="#" onclick="event.preventDefault();resetPassword()" style="color:var(--muted);text-decoration:none">Olvidé mi clave</a>`
+        : `<a href="#" onclick="event.preventDefault();setAuthMode('login')" style="color:var(--copper);font-weight:700;text-decoration:none">← Ya tengo una cuenta</a>`
+      }
+    </div>
+  </section>`;
+}
+
+function render() {
+  if (!authReady) {
+    document.body.classList.remove('home-screen');
+    $('nav').innerHTML = '';
+    $('main').innerHTML = `<section style="text-align:center;padding:40px 20px"><p class="muted">Conectando con FORJA...</p></section>`;
+    return;
+  }
+
+  if (!user) {
+    document.body.classList.remove('home-screen');
+    $('nav').innerHTML = '';
+    $('main').innerHTML = authScreen();
+    return;
+  }
+
+  document.body.classList.toggle('home-screen', tab === 'Inicio');
+  $('nav').innerHTML = ['Inicio', 'Inventario', 'Ventas', 'Fondos', 'Gastos', 'Reportes']
+    .map(t => `<button class="${tab === t ? 'active' : ''}" onclick="go('${t}')">${navIcon(t)}${t === 'Inventario' ? 'Stock' : t}</button>`)
+    .join('');
+
+  let h = '';
+  if (tab === 'Inicio') h = dashboard();
+
+  if (tab === 'Inventario') {
+    h = `
+    <section>
+      <h2>Agregar producto</h2>
+      <form class="form" onsubmit="addProduct(event)">
+        <label>Nombre del producto<input id="pn" placeholder="Ej. Vela aromática vainilla" required></label>
+        <div class="grid">
+          <label>Categoría<input id="pcat" placeholder="Ej. Hogar"></label>
+          <label>Stock inicial<input id="pq" type="number" min="0" required></label>
+        </div>
+        <div class="grid">
+          <label>Costo unitario ($)<input id="pc" type="number" min="0" required></label>
+          <label>Precio venta ($)<input id="pp" type="number" min="1" required></label>
+        </div>
+        <label>Alerta de stock mínimo<input id="pm" type="number" min="0" value="2" required></label>
+        <label>Fotografía (opcional)
+          <input id="photo" type="file" accept="image/*" onchange="showPhoto(this)">
+          <img id="photoPreview" hidden alt="Vista previa">
+        </label>
+        <button class="primary">Guardar producto</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Inventario (${db.products.length})</h2>
+      <input id="searchProd" placeholder="Buscar por nombre o categoría..." oninput="filterProducts()">
+      <div class="filter-pills">
+        <button class="filter-pill ${stockFilter==='all'?'active':''}" onclick="setStockFilter('all')">Todos</button>
+        <button class="filter-pill ${stockFilter==='low'?'active':''}" onclick="setStockFilter('low')">Stock bajo</button>
+        <button class="filter-pill ${stockFilter==='out'?'active':''}" onclick="setStockFilter('out')">Agotados</button>
+      </div>
+      <div id="plist">${productList()}</div>
+    </section>`;
+  }
+
+  if (tab === 'Ventas') {
+    h = `
+    <section>
+      <h2>Registrar venta</h2>
+      <form class="form" onsubmit="sell(event)">
+        <label>Producto disponible
+          <select id="sp" onchange="preview()" required>
+            <option value="">Seleccionar producto...</option>
+            ${db.products.filter(p => p.qty > 0).map(p => `<option value="${p.id}">${esc(p.name)} · ${money(p.price)} (${p.qty} disp.)</option>`).join('')}
+          </select>
+        </label>
+        <div class="grid">
+          <label>Cantidad<input id="sq" type="number" min="1" value="1" oninput="preview()" required></label>
+          <label>Comisión / Descuento ($)<input id="sd" type="number" min="0" value="0" oninput="preview()" required></label>
+        </div>
+        <label>Medio de pago
+          <select id="pay" required>
+            <option value="">Seleccionar...</option>
+            <option value="cash">Efectivo</option>
+            <option value="transfer">Transferencia bancaria</option>
+            <option value="debit">Tarjeta Débito / POS</option>
+          </select>
+        </label>
+        <div id="preview"></div>
+        <button class="primary">Confirmar venta</button>
+      </form>
+    </section>
+    ${paymentSummary()}
+    <section>
+      <h2>Historial de ventas</h2>
+      ${db.sales.slice().reverse().map(s => `
+        <div class="line">
+          <div>
+            <b>${esc(s.name)} × ${s.qty}</b><br>
+            <small>${esc(s.date)}</small> · <span class="payment-pill">${paymentName(s.payment)}</span>
+          </div>
+          <div style="text-align:right">
+            <b>+${money(s.profit)}</b><br>
+            <small>utilidad</small>
+          </div>
+        </div>`).join('') || '<p class="muted">Aún no hay ventas registradas.</p>'}
+    </section>`;
+  }
+
+  if (tab === 'Fondos') {
+    const colors = ['#159b85', '#4389d1', '#8264c7', '#c47b32', '#d65a91', '#64748b'];
+    let pos = 0;
+    const fs = active();
+    const stops = fs.map((f, i) => {
+      const a = pos;
+      pos += f.pct;
+      return `${f.color || colors[i % 6]} ${a}% ${pos}%`;
+    }).join(',');
+
+    h = `
+    <section>
+      <h2>Mis fondos</h2>
+      <small>Distribución automática de tus utilidades netas</small>
+      <div class="fundchart">
+        <div class="donut" style="background:conic-gradient(${stops || 'var(--border) 0% 100%'})">
+          <div><b>${money(gross())}</b><small>Utilidad</small></div>
+        </div>
+        <div class="legend">
+          ${fs.map((f, i) => `<div><i class="dot" style="background:${f.color || colors[i % 6]}"></i><span>${esc(f.name)} (${f.pct}%)</span></div>`).join('')}
+        </div>
+      </div>
+
+      ${fs.map((f, i) => `
+        <article class="fund-card">
+          <div class="fundrow">
+            <div class="fundicon" style="background:${(f.color || colors[i % 6])}22;color:${f.color || colors[i % 6]}">
+              ${miniIcon(['pig', 'layers', 'user', 'megaphone'][i % 4])}
+            </div>
+            <div class="fund-label">
+              <b>${esc(f.name)}</b>
+              <small>${f.pct}% de cada venta</small>
+            </div>
+            <b class="fund-amount">${money(balance(f))}</b>
+          </div>
+          ${f.goal ? `
+            <div class="fund-goal">
+              <div class="goal-label"><small>Meta: ${money(f.goal)}</small><b>${Math.round(balance(f) / f.goal * 100)}%</b></div>
+              <div class="bar"><i style="width:${Math.max(0, Math.min(100, balance(f) / f.goal * 100))}%;background:${f.color || colors[i % 6]}"></i></div>
+            </div>` : ''}
+        </article>`).join('')}
+
+      <button class="primary" style="width:100%;margin-top:8px" onclick="$('config').hidden=false;$('config').scrollIntoView({behavior:'smooth'})">
+        ${miniIcon('settings')} Configurar porcentajes y metas
+      </button>
+    </section>
+
+    <section id="config" hidden>
+      <h2>Configurar distribución</h2>
+      <small style="display:block;margin-bottom:14px">Los porcentajes deben sumar exactamente 100%.</small>
+      <form class="form" onsubmit="updateFunds(event)">
+        ${active().map(f => `
+          <div style="background:var(--surface-alt);padding:12px;border-radius:12px;border:1px solid var(--border)">
+            <div class="grid">
+              <label>Nombre<input name="n${f.id}" value="${esc(f.name)}" required></label>
+              <label>Porcentaje (%)<input name="p${f.id}" type="number" min="0" max="100" value="${f.pct}" required></label>
+              <label>Meta CLP<input name="g${f.id}" type="number" min="0" value="${f.goal}" required></label>
+            </div>
+          </div>`).join('')}
+        <button class="primary">Guardar distribución</button>
+      </form>
+      <button style="width:100%;margin-top:10px" onclick="newFund()">+ Agregar nuevo fondo</button>
+    </section>
+
+    <section>
+      <h2>Resumen histórico por fondo</h2>
+      ${db.funds.map(f => `
+        <div class="line">
+          <div><b>${esc(f.name)}</b><br><small>Ingresado: ${money(earned(f))} · Retirado: ${money(spent(f))}</small></div>
+          <b>${money(balance(f))}</b>
+        </div>`).join('')}
+    </section>`;
+  }
+
+  if (tab === 'Gastos') {
+    h = `
+    <section>
+      <h2>Registrar salida o retiro</h2>
+      <form class="form" onsubmit="expense(event)">
+        <label>Concepto o motivo<input id="en" placeholder="Ej. Compra de insumos, retiro personal" required></label>
+        <label>Origen del dinero
+          <select id="ef">
+            <option value="capital">Capital recuperado (Costo de productos)</option>
+            ${db.funds.map(f => `<option value="${f.id}">Fondo: ${esc(f.name)} (Disp: ${money(balance(f))})</option>`).join('')}
+          </select>
+        </label>
+        <label>Monto ($)<input id="ea" type="number" min="1" required></label>
+        <button class="primary">Registrar salida</button>
+      </form>
+    </section>
+    <section>
+      <h2>Historial de salidas</h2>
+      ${db.expenses.slice().reverse().map(e => `
+        <div class="line">
+          <div><b>${esc(e.name)}</b><br><small>${e.fund === 'capital' ? 'Capital recuperado' : esc(db.funds.find(f => f.id === e.fund)?.name || 'Fondo')}</small></div>
+          <b style="color:var(--red)">-${money(e.amount)}</b>
+        </div>`).join('') || '<p class="muted">Sin movimientos registrados.</p>'}
+    </section>`;
+  }
+
+  if (tab === 'Reportes') {
+    h = `
+    <section>
+      <h2>Top 5 · Productos más vendidos</h2>
+      ${topProductsChart()}
+    </section>
+    ${paymentSummary()}
+    <section>
+      <h2>Indicadores clave</h2>
+      <div class="line"><span>Ingresos totales brutos</span><b>${money(revenue())}</b></div>
+      <div class="line"><span>Utilidad neta distribuible</span><b>${money(gross())}</b></div>
+      <div class="line"><span>Margen promedio</span><b>${revenue() ? (100 * gross() / revenue()).toFixed(1) : 0}%</b></div>
+      <div class="line"><span>Capital en inventario (costo)</span><b>${money(sum(db.products, p => p.qty * p.cost))}</b></div>
+      <div class="line"><span>Ticket promedio por venta</span><b>${money(db.sales.length ? revenue() / db.sales.length : 0)}</b></div>
+      <div class="line"><span>Total salidas registradas</span><b>${money(sum(db.expenses, e => e.amount))}</b></div>
+    </section>
+    <section>
+      <h2>Exportar y Respaldo</h2>
+      <p class="muted" style="font-size:13px;margin-top:0">Descarga tus ventas e inventario para Excel, o importa una copia JSON previa para subirla a tu nube.</p>
+      <div class="form">
+        <button class="primary" onclick="exportCSV()">${miniIcon('download')} Exportar a Excel (CSV)</button>
+        <div class="grid">
+          <button onclick="backup()">Respaldo JSON</button>
+          <label style="margin:0">
+            <input type="file" accept=".json" onchange="restore(this)" style="padding:8px" title="Importar respaldo JSON">
+          </label>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Apariencia y Cuenta</h2>
+      <div class="form">
+        <button style="width:100%" onclick="toggleTheme()">
+          ${miniIcon(darkMode ? 'sun' : 'moon')} ${darkMode ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro'}
+        </button>
+        <button class="danger" style="width:100%" onclick="logout()">Cerrar sesión (${esc(user.email || user.displayName || 'Cuenta')})</button>
+      </div>
+    </section>`;
+  }
+
+  $('main').innerHTML = h;
+}
+
+function paymentName(p) {
+  return ({ cash: 'Efectivo', transfer: 'Transferencia', debit: 'Débito' })[p] || 'Otro';
+}
+
+function paymentSummary() {
+  const amount = k => sum(db.sales, s => s.payment === k ? s.price * s.qty : 0);
+  const cash = amount('cash'), transfer = amount('transfer'), debit = amount('debit'), r = revenue();
+  const pct = n => r ? (100 * n / r) : 0;
+  return `
+  <section>
+    <h2>Ingresos por medio de pago</h2>
+    <div style="font-size:26px;font-weight:800;margin-bottom:6px">${money(r)}</div>
+    <div class="payment-grid">
+      <div class="payment-box cash">
+        ${miniIcon('cash')}
+        <small>Efectivo</small>
+        <strong>${money(cash)}</strong>
+        <small>${pct(cash).toFixed(1)}% del total</small>
+      </div>
+      <div class="payment-box">
+        ${miniIcon('bank')}
+        <small>Banco (Transf. + Débito)</small>
+        <strong>${money(transfer + debit)}</strong>
+        <small>${pct(transfer + debit).toFixed(1)}% del total</small>
+      </div>
+    </div>
+    ${[['Efectivo', cash, '#159b85'], ['Transferencia', transfer, '#b86e30'], ['Débito', debit, '#4389d1']].map(([n, v, c]) => `
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${n}</span><b>${money(v)}</b></div>
+        <div class="bar"><i style="width:${pct(v)}%;background:${c}"></i></div>
+      </div>`).join('')}
+  </section>`;
+}
+
+window.setStockFilter = function(f) {
+  stockFilter = f;
+  render();
+};
+
+function productList() {
+  const q = ($('searchProd')?.value || '').toLowerCase();
+  const filtered = db.products.filter(p => {
+    const matchText = (p.name + ' ' + p.cat).toLowerCase().includes(q);
+    if (!matchText) return false;
+    if (stockFilter === 'out') return p.qty === 0;
+    if (stockFilter === 'low') return p.qty > 0 && p.qty <= p.min;
+    return true;
+  });
+
+  return filtered.map(p => `
+    <article class="inventory-card">
+      <div class="inventory-top">
+        ${p.photo ? `<img class="inventory-photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<div class="inventory-placeholder">${navIcon('Inventario')}</div>`}
+        <div class="inventory-info">
+          <strong>${esc(p.name)}</strong>
+          <small>${esc(p.cat || 'General')} · Venta: ${money(p.price)} · Costo: ${money(p.cost)}</small>
+        </div>
+        <div class="inventory-count">
+          <strong>${p.qty}</strong>
+          <small>uds.</small>
+        </div>
+      </div>
+      <div class="inventory-bottom">
+        <span class="inventory-status ${p.qty === 0 ? 'out' : p.qty <= p.min ? 'low' : 'ok'}">
+          ${p.qty === 0 ? 'Agotado' : p.qty <= p.min ? 'Stock bajo' : 'Disponible'}
+        </span>
+        <div class="inventory-actions">
+          <button onclick="restock('${p.id}')">+ Reponer</button>
+          <button onclick="editProduct('${p.id}')">Editar</button>
+        </div>
+      </div>
+    </article>`).join('') || '<p class="muted">No se encontraron productos.</p>';
+}
+
+window.filterProducts = function() {
+  $('plist').innerHTML = productList();
+};
+
+window.addProduct = async function(e) {
+  e.preventDefault();
+  const p = {
+    id: uid(),
+    name: $('pn').value.trim(),
+    cat: $('pcat').value.trim(),
+    cost: +$('pc').value,
+    price: +$('pp').value,
+    qty: +$('pq').value,
+    min: +$('pm').value,
+    photo: ''
+  };
+  const f = $('photo').files[0];
+  if (f) {
+    try { p.photo = await compressPhoto(f); } catch (err) { return notify('Formato de imagen no soportado', true); }
+  }
+  db.products.push(p);
+  save('Producto agregado al inventario');
+};
+
+function compressPhoto(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onerror = reject;
+    r.onload = () => {
+      const im = new Image();
+      im.onerror = reject;
+      im.onload = () => {
+        const c = document.createElement('canvas');
+        const scale = Math.min(1, 500 / Math.max(im.width, im.height));
+        c.width = Math.max(1, Math.round(im.width * scale));
+        c.height = Math.max(1, Math.round(im.height * scale));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.68));
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+window.showPhoto = async function(el) {
+  const img = $('photoPreview');
+  if (!el.files[0]) return;
+  try {
+    img.src = await compressPhoto(el.files[0]);
+    img.hidden = false;
+  } catch (e) {
+    notify('Imagen no compatible', true);
+  }
+};
+
+window.restock = function(i) {
+  const n = Number(prompt('¿Cuántas unidades deseas agregar al stock?'));
+  if (Number.isInteger(n) && n > 0) {
+    db.products.find(p => p.id === i).qty += n;
+    save(`+${n} unidades agregadas`);
+  }
+};
+
+function allocation(v) {
+  const a = {};
+  let left = v;
+  const fs = active();
+  fs.forEach((f, i) => {
+    const x = i === fs.length - 1 ? left : Math.floor(v * f.pct / 100);
+    a[f.id] = x;
+    left -= x;
+  });
+  return a;
+}
+
+window.preview = function() {
+  const p = db.products.find(x => x.id === $('sp').value);
+  const q = +$('sq').value, d = +$('sd').value;
+  if (!p) { $('preview').innerHTML = ''; return; }
+  const v = p.price * q - p.cost * q - d;
+  $('preview').innerHTML = `
+    <div style="background:var(--surface-alt);padding:12px;border-radius:12px;border:1px solid var(--border);font-size:13px">
+      <div class="line" style="padding:6px 0"><span>Total venta</span><b>${money(p.price * q)}</b></div>
+      <div class="line" style="padding:6px 0"><span>Costo recuperado</span><b>${money(p.cost * q)}</b></div>
+      <div class="line" style="padding:6px 0;color:var(--green)"><span>Utilidad a repartir</span><b>${money(v)}</b></div>
+    </div>`;
+};
+
+window.sell = function(e) {
+  e.preventDefault();
+  const p = db.products.find(x => x.id === $('sp').value);
+  const q = +$('sq').value, d = +$('sd').value;
+  if (!p || !Number.isInteger(q) || q < 1 || q > p.qty) return notify('Stock insuficiente o cantidad inválida', true);
+  if (totalPct() !== 100) return notify('Tus fondos deben sumar 100% antes de vender', true);
+  const v = (p.price - p.cost) * q - d;
+  if (v < 0) return notify('No se permiten ventas con utilidad negativa', true);
+  if (!['cash', 'transfer', 'debit'].includes($('pay').value)) return notify('Selecciona un medio de pago', true);
+
+  db.sales.push({
+    payment: $('pay').value,
+    productId: p.id,
+    name: p.name,
+    qty: q,
+    price: p.price,
+    cost: p.cost,
+    profit: v,
+    d,
+    alloc: allocation(v),
+    date: new Date().toLocaleDateString('es-CL')
+  });
+  p.qty -= q;
+  save('¡Venta registrada con éxito!');
+};
+
+window.updateFunds = function(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const fs = active().map(f => ({
+    ...f,
+    name: fd.get('n' + f.id).trim(),
+    pct: +fd.get('p' + f.id),
+    goal: +fd.get('g' + f.id)
+  }));
+  if (sum(fs, f => f.pct) !== 100) return notify('Los porcentajes deben sumar 100%', true);
+  db.funds = [...fs, ...db.funds.filter(f => f.archived)];
+  save('Distribución de fondos actualizada');
+};
+
+window.newFund = function() {
+  const n = prompt('Nombre del nuevo fondo:');
+  if (n?.trim()) {
+    const goal = Number(prompt('Meta en CLP (opcional, 0 si no tiene):', '0')) || 0;
+    db.funds.push({ id: uid(), name: n.trim(), pct: 0, goal: Math.max(0, goal) });
+    save('Fondo creado. Ajusta los porcentajes al 100%');
+    setTimeout(() => { if ($('config')) $('config').hidden = false; }, 50);
+  }
+};
+
+window.expense = function(e) {
+  e.preventDefault();
+  const f = $('ef').value, a = +$('ea').value;
+  const available = f === 'capital'
+    ? costs() - sum(db.expenses, x => x.fund === 'capital' ? x.amount : 0)
+    : balance(db.funds.find(x => x.id === f));
+  if (a > available) return notify('Saldo insuficiente en el origen seleccionado', true);
+  db.expenses.push({ name: $('en').value.trim(), fund: f, amount: a });
+  save('Salida registrada');
+};
+
+window.backup = function() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+  a.download = `forja-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  notify('Respaldo JSON descargado');
+};
+
+window.restore = async function(el) {
+  try {
+    const x = JSON.parse(await el.files[0].text());
+    if (!['products', 'sales', 'expenses', 'funds'].every(k => Array.isArray(x[k]))) throw Error();
+    if (confirm('¿Reemplazar tus datos en la nube con este respaldo JSON?')) {
+      db = { ...x, profile: db.profile };
+      save('Respaldo importado y subido a la nube');
+    }
+  } catch (e) {
+    notify('Archivo de respaldo inválido', true);
+  }
+};
+
+window.profileForm = function() {
+  const p = db.profile || {};
+  $('main').innerHTML = `
+  <section>
+    <h2>Datos de tu negocio</h2>
+    <p class="muted" style="font-size:13px;margin-top:0">Conectado como <b>${esc(user.email || user.displayName || '')}</b></p>
+    <form class="form" onsubmit="saveProfile(event)">
+      <label>Tu nombre<input id="un" required value="${esc(p.name || user.displayName || '')}"></label>
+      <label>Nombre del negocio<input id="ub" placeholder="Ej. Forja & Roble" value="${esc(p.business || '')}"></label>
+      <label>Rubro o especialidad<input id="ua" required placeholder="Ej. Carpintería y diseño" value="${esc(p.area || '')}"></label>
+      <button class="primary">Guardar datos</button>
+    </form>
+  </section>
+  <section>
+    <button class="danger" style="width:100%" onclick="logout()">Cerrar sesión</button>
+  </section>
+  <button style="width:100%" onclick="render()">Volver</button>`;
+};
+
+window.saveProfile = function(e) {
+  e.preventDefault();
+  const p = { name: $('un').value.trim(), business: $('ub').value.trim(), area: $('ua').value.trim() };
+  if (!p.name || !p.area) return;
+  db.profile = p;
+  tab = 'Inicio';
+  save('Datos guardados en la nube');
+};
+
+window.editProduct = function(i) {
+  const p = db.products.find(x => x.id === i);
+  if (!p) return;
+  $('main').innerHTML = `
+  <section>
+    <h2>Editar producto</h2>
+    <form class="form" onsubmit="saveEdit(event,'${i}')">
+      <label>Nombre<input id="epn" required value="${esc(p.name)}"></label>
+      <label>Categoría<input id="epcat" value="${esc(p.cat || '')}"></label>
+      <div class="grid">
+        <label>Costo ($)<input id="epc" type="number" min="0" required value="${p.cost}"></label>
+        <label>Precio ($)<input id="epp" type="number" min="1" required value="${p.price}"></label>
+      </div>
+      <label>Stock mínimo<input id="epm" type="number" min="0" required value="${p.min}"></label>
+      <img id="photoPreview" src="${esc(p.photo || '')}" ${p.photo ? '' : 'hidden'}>
+      <label>Cambiar fotografía<input id="epfile" type="file" accept="image/*" onchange="showPhoto(this)"></label>
+      ${p.photo ? `<label style="display:flex;align-items:center;gap:8px"><input id="epremove" type="checkbox"> Quitar fotografía actual</label>` : ''}
+      <button class="primary">Guardar cambios</button>
+    </form>
+  </section>
+  <section>
+    <button class="danger" style="width:100%" onclick="deleteProduct('${i}')">Eliminar producto del inventario</button>
+  </section>
+  <button style="width:100%" onclick="go('Inventario')">Cancelar</button>`;
+};
+
+window.saveEdit = async function(e, i) {
+  e.preventDefault();
+  const p = db.products.find(x => x.id === i);
+  let photo = p.photo;
+  try {
+    if ($('epremove')?.checked) photo = '';
+    else if ($('epfile').files[0]) photo = await compressPhoto($('epfile').files[0]);
+  } catch (err) {
+    return notify('Imagen no compatible', true);
+  }
+  Object.assign(p, {
+    name: $('epn').value.trim(),
+    cat: $('epcat').value.trim(),
+    cost: +$('epc').value,
+    price: +$('epp').value,
+    min: +$('epm').value,
+    photo
+  });
+  save('Cambios guardados');
+};
+
+window.deleteProduct = function(i) {
+  if (confirm('¿Eliminar este producto? El historial de ventas anteriores se conservará.')) {
+    db.products = db.products.filter(p => p.id !== i);
+    save('Producto eliminado');
+  }
+};
+
+render();
+</script>
+</body>
+</html>

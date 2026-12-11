@@ -1,0 +1,19 @@
+{
+  "name": "FORJA · Gestión Inteligente",
+  "short_name": "FORJA",
+  "description": "Control de inventario, ventas, márgenes reales y distribución automática de ganancias.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4f0",
+  "theme_color": "#b86e30",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
